@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escuela Acme - Gestión de exámenes</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <acme-navbar></acme-navbar>
+
+  <main id="app" class="container" hidden></main>
+  
+      <section class="card">
+        <div class="row row--between" style="margin-bottom: 0.75rem;">
+          <div>
+            <h1>Gestión de asignaturas</h1>
+            <p class="muted">Crea, actualiza o elimina las asignaturas de la Escuela Acme.</p>
+          </div>
+          
+        </div>
+
+        <form class="stack" data-role="exam-form" novalidate>
+          <h2>Nueva asignatura</h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="exam-code">Código</label>
+              <input
+                id="exam-code"
+                name="code"
+                type="text"
+                placeholder="Ej. JS-002"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="asignature-title">Título</label>
+              <input
+                id="asignature-title"
+                name="title"
+                type="text"
+                placeholder="Ej. Javascript"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="asignature-title">Creditos</label>
+              <input
+                id="asignature-credits"
+                name="credits"
+                type="number"
+                min="1"
+                max="6"
+                placeholder="Ej. 4"
+                required
+              />
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="asignature-description">Descripción de la asignatura</label>
+              <textarea
+                id="exam-description"
+                name="description"
+                placeholder="Descripcion breve de la asignatura"
+                required
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="row">
+            <button type="submit" class="btn btn--primary">
+              Guardar cambios
+            </button>
+            <button type="button" class="btn btn--secondary" data-action="cancel">Cancelar</button>
+            
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Asignaturas registradas</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Título y descripción</th>
+                <th>Creditos</th>
+              </tr>
+            </thead>
+            <tbody>
+            
+            </tbody>
+          </table>
+        </div>
+      </section>
+    
+
+  <script type="module" src="./js/pages/asignatures.js"></script>
+</body>
+</html>
